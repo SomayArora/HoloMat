@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .calendar-section {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .schedule-section {
+            flex: 2;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .calendar-day:hover {
+            background-color: #f0f0f0;
+        }
+
+        .calendar-day.selected {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .calendar-day.other-month {
+            color: #ccc;
+        }
+
+        .weekday-header {
+            text-align: center;
+            font-weight: 500;
+            padding: 10px 0;
+            color: #666;
+        }
+
+        .schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .add-event-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .add-event-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .event-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-time {
+            font-weight: 500;
+            color: #007bff;
+        }
+
+        .event-title {
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+
+        .delete-event {
+            color: #dc3545;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            margin: 50px auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <button id="prevMonth">&lt;</button>
+                <h2 id="currentMonth"></h2>
+                <button id="nextMonth">&gt;</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+        <div class="schedule-section">
+            <div class="schedule-header">
+                <h2 id="selectedDate">Select a date</h2>
+                <button class="add-event-btn" onclick="showAddEventModal()">Add Event</button>
+            </div>
+            <div class="event-list" id="eventList"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="addEventModal">
+        <div class="modal-content">
+            <h3>Add New Event</h3>
+            <div class="form-group">
+                <label for="eventTitle">Title</label>
+                <input type="text" id="eventTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="eventTime">Time</label>
+                <input type="time" id="eventTime" required>
+            </div>
+            <div class="modal-buttons">
+                <button onclick="hideAddEventModal()">Cancel</button>
+                <button onclick="addEvent()">Add Event</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+        let selectedDate = null;
+
+        function updateCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            document.getElementById('currentMonth').textContent = 
+                new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
+
+            fetch(`/api/calendar/${year}/${month + 1}`)
+                .then(response => response.json())
+                .then(calendar => {
+                    const grid = document.getElementById('calendarGrid');
+                    grid.innerHTML = '';
+                    
+                    // Add weekday headers
+                    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                    weekdays.forEach(day => {
+                        const dayHeader = document.createElement('div');
+                        dayHeader.className = 'weekday-header';
+                        dayHeader.textContent = day;
+                        grid.appendChild(dayHeader);
+                    });
+
+                    // Add calendar days
+                    calendar.forEach(week => {
+                        week.forEach(day => {
+                            if (day !== 0) {
+                                const dayElement = document.createElement('div');
+                                dayElement.className = 'calendar-day';
+                                dayElement.textContent = day;
+                                
+                                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                                if (dateStr === selectedDate) {
+                                    dayElement.classList.add('selected');
+                                }
+                                
+                                dayElement.onclick = () => selectDate(dateStr);
+                                grid.appendChild(dayElement);
+                            } else {
+                                const emptyDay = document.createElement('div');
+                                emptyDay.className = 'calendar-day other-month';
+                                grid.appendChild(emptyDay);
+                            }
+                        });
+                    });
+                });
+        }
+
+        function selectDate(date) {
+            selectedDate = date;
+            document.getElementById('selectedDate').textContent = 
+                new Date(date).toLocaleDateString('default', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            updateCalendar();
+            loadSchedule(date);
+        }
+
+        function loadSchedule(date) {
+            fetch(`/api/schedule/${date}`)
+                .then(response => response.json())
+                .then(events => {
+                    const eventList = document.getElementById('eventList');
+                    eventList.innerHTML = '';
+                    
+                    events.sort((a, b) => a.time.localeCompare(b.time));
+                    
+                    events.forEach(event => {
+                        const eventElement = document.createElement('div');
+                        eventElement.className = 'event-item';
+                        eventElement.innerHTML = `
+                            <span class="event-time">${event.time}</span>
+                            <span class="event-title">${event.title}</span>
+                            <span class="delete-event" onclick="deleteEvent(${event.id})">×</span>
+                        `;
+                        eventList.appendChild(eventElement);
+                    });
+                });
+        }
+
+        function showAddEventModal() {
+            if (!selectedDate) {
+                alert('Please select a date first');
+                return;
+            }
+            document.getElementById('addEventModal').style.display = 'block';
+        }
+
+        function hideAddEventModal() {
+            document.getElementById('addEventModal').style.display = 'none';
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventTime').value = '';
+        }
+
+        function addEvent() {
+            const title = document.getElementById('eventTitle').value;
+            const time = document.getElementById('eventTime').value;
+            
+            if (!title || !time) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const event = {
+                id: Date.now(),
+                title: title,
+                time: time
+            };
+
+            fetch(`/api/schedule/${selectedDate}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(event)
+            })
+            .then(() => {
+                hideAddEventModal();
+                loadSchedule(selectedDate);
+            });
+        }
+
+        function deleteEvent(eventId) {
+            if (confirm('Are you sure you want to delete this event?')) {
+                fetch(`/api/schedule/${selectedDate}/${eventId}`, {
+                    method: 'DELETE'
+                })
+                .then(() => {
+                    loadSchedule(selectedDate);
+                });
+            }
+        }
+
+        document.getElementById('prevMonth').onclick = () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            updateCalendar();
+        };
+
+        document.getElementById('nextMonth').onclick = () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            updateCalendar();
+        };
+
+        // Initialize calendar
+        updateCalendar();
+    </script>
+</body>
+</html> 

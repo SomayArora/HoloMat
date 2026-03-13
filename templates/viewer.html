@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Model Viewer</title>
+    <script src="{{ url_for('static', filename='js/three.min.js') }}"></script>
+    <style>
+        body { margin: 0; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <input type="file" id="fileInput" accept=".obj,.mtl">
+    <button id="loadButton">Load Model</button>
+    <button id="wireframeButton">Toggle Wireframe</button>
+    <button id="exitButton">Exit</button>
+    <script>
+        let scene, camera, renderer, model;
+        let wireframe = false;
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            camera.position.z = 5;
+
+            const ambientLight = new THREE.AmbientLight(0xffffff);
+            scene.add(ambientLight);
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (model) {
+                model.rotation.y += 0.01;
+            }
+            renderer.render(scene, camera);
+        }
+
+        document.getElementById('loadButton').onclick = function() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const contents = event.target.result;
+                    const loader = new THREE.OBJLoader();
+                    loader.load(contents, function(obj) {
+                        if (model) {
+                            scene.remove(model);
+                        }
+                        model = obj;
+                        scene.add(model);
+                    });
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        document.getElementById('wireframeButton').onclick = function() {
+            wireframe = !wireframe;
+            if (model) {
+                model.traverse(function(child) {
+                    if (child.isMesh) {
+                        child.material.wireframe = wireframe;
+                    }
+                });
+            }
+        };
+
+        document.getElementById('exitButton').onclick = function() {
+            window.close();
+        };
+
+        window.onload = init;
+    </script>
+</body>
+</html>

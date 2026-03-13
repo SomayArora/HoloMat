@@ -1,0 +1,139 @@
+INDIAN_HOLIDAYS = {
+    # January 2025
+    "2025-01-01": "New Year's Day",
+    "2025-01-06": "Guru Govind Singh Jayanti",
+    "2025-01-14": "Pongal",
+    "2025-01-14": "Makar Sankranti",
+    "2025-01-26": "Republic Day",
+    
+    # February 2025
+    "2025-02-02": "Vasant Panchami",
+    "2025-02-12": "Guru Ravidas Jayanti",
+    "2025-02-19": "Shivaji Jayanti",
+    "2025-02-23": "Maharishi Dayanand Saraswati Jayanti",
+    "2025-02-26": "Maha Shivaratri",
+    
+    # March 2025
+    "2025-03-08": "Happy Birthday",
+    "2025-03-13": "Holika Dahana",
+    "2025-03-14": "Holi",
+    "2025-03-14": "Dolyatra",
+    "2025-03-30": "Chaitra Sukhladi",
+    "2025-03-30": "Ugadi",
+    "2025-03-30": "Gudi Padwa",
+    
+    # April 2025
+    "2025-04-06": "Rama Navami",
+    "2025-04-10": "Mahavir Jayanti",
+    "2025-04-13": "Vaisakhi",
+    "2025-04-14": "Mesadi",
+    "2025-04-14": "Ambedkar Jayanti",
+    "2025-04-16": "Hanuman Jayanti",
+    "2025-04-18": "Good Friday",
+    
+    # May 2025
+    "2025-05-01": "Labour Day",
+    "2025-05-11": "Mother's Day",
+
+    # June 2025
+    "2025-06-15": "Father's Day",
+
+    # July 2025
+    "2025-07-06": "Dad's Birthday",
+    "2025-07-15": "Granpa's Birthday",
+    
+    # August 2025
+    "2025-08-09": "Raksha Bandhan",
+    "2025-08-15": "Independence Day",
+    "2025-08-16": "Janmashtami",
+    "2025-08-27": "Ganesh Chaturthi",
+    "2025-08-31": "Mom's Birthday",
+    
+    # September 2025
+    "2025-09-02": "Mom-Dad's Marriage Anniversary",
+    "2025-09-05": "Teacher's Day",
+    "2025-09-22": "1st Day of Sharad Navratri",
+    "2025-09-23": "2nd Day of Sharad Navratri",
+    "2025-09-24": "3rd Day of Sharad Navratri",
+    "2025-09-25": "4th Day of Sharad Navratri",
+    "2025-09-26": "5th Day of Sharad Navratri",
+    "2025-09-27": "6th Day of Sharad Navratri",
+    "2025-09-28": "1st Day of Durga Puja",
+    "2025-09-29": "Maha Saptami",
+    "2025-09-30": "Maha Ashtami",
+
+    # October 2025
+    "2025-10-01": "Maha Navami",
+    "2025-10-02": "Mahatma Gandhi Jayanti",
+    "2025-10-02": "Dussehra",
+    "2025-10-07": "Maharishi Valmiki Jayanti",
+    "2025-10-10": "Karva Chauth",
+    "2025-10-20": "Diwali",
+    "2025-10-22": "Govardhan Puja",
+    "2025-10-23": "Bhai Duj",
+    "2025-10-28": "Chhat Puja",
+    "2025-10-31": "Halloween",
+    
+    # November 2025
+    "2025-11-05": "Guru Nanak Jayanti",
+    "2025-11-14": "Children's Day",
+    "2025-11-24": "Guru Tegh Bahadur's Martyrdom Day",
+    
+    # December 2025
+    "2025-12-25": "Christmas",
+    "2025-12-31": "New Year Eve's",
+
+    # January 2026
+    "2026-01-01": "New Year's Day",
+    "2026-01-14": "Makar Sankranti",
+    "2026-01-23": "Vasant Panchami",
+    "2026-01-26": "Republic Day",
+
+    # February 2026
+    "2026-02-15": "Maha Shivaratri",
+    "2026-02-19": "Shivaji Jayanti",
+
+    # March 2026
+    "2026-03-04": "Holi",
+    "2026-03-08": "Happy Birthday",
+    "2026-03-19": "Gudi Padwa",
+    "2026-03-19": "Ugadi",
+    "2026-03-26": "Ram Navami",
+
+    # April 2026
+    "2026-04-03": "Good Friday",
+
+    # May 2026
+
+    # June 2026
+
+    # July 2026
+    "2026-07-06": "Dad's Birthday",
+    "2026-07-15": "Granpa's Birthday",
+
+    # August 2026
+    "2026-08-15": "Independence Day",
+    "2026-08-28": "Raksha Bandhan",
+    "2026-08-31": "Mom's Birthday",
+
+    # September 2026
+    "2026-09-04": "Janmashtami",
+    "2026-09-14": "Ganesh Chaturthi",
+
+    # October 2026
+    "2026-10-02": "Mahatma Gandhi Jayanti",
+    "2026-10-11": "1st Day of Sharad Navratri",
+    "2026-10-17": "1st Day of Durga Puja",
+    "2026-10-20": "Dussehra",
+    "2026-10-29": "Karva Chauth",
+
+    # November 2026
+    "2026-11-08": "Diwali",
+    "2026-11-11": "Bhai Duj",
+    "2026-11-15": "Chhat Puja",
+
+    # December 2026
+    "2026-12-25": "Christmas",
+    "2026-12-31": "New Year Eve's"
+
+}

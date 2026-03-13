@@ -1,0 +1,57 @@
+{
+  "Monday": [
+    {"time": "08:00", "event": "Morning Meditation"},
+    {"time": "10:00", "event": "Work on Arc Reactor Enhancements"},
+    {"time": "12:30", "event": "Lunch with Happy Hogan"},
+    {"time": "14:00", "event": "AI Integration Testing"},
+    {"time": "16:00", "event": "Suit Combat Training"},
+    {"time": "20:00", "event": "Movie Night with Pepper"}
+  ],
+  "Tuesday": [
+    {"time": "09:00", "event": "Stark Industries Tech Expo Preparation"},
+    {"time": "11:00", "event": "Public Presentation of New Tech"},
+    {"time": "13:00", "event": "Lunch with VIP Guests"},
+    {"time": "15:00", "event": "Lab Work on Experimental Projects"},
+    {"time": "19:00", "event": "Dinner Party at Stark Tower"},
+    {"time": "22:00", "event": "Night Flight Over the City"}
+  ],
+  "Wednesday": [
+    {"time": "09:30", "event": "Relaxation and Reading"},
+    {"time": "12:00", "event": "Lunch with Avengers"},
+    {"time": "14:30", "event": "Suit Customization and Testing"},
+    {"time": "18:00", "event": "Evening Patrol"},
+    {"time": "20:00", "event": "Private Dinner with Pepper"}
+  ],
+  "Thursday": [
+    {"time": "07:00", "event": "Morning Workout"},
+    {"time": "10:00", "event": "Family Time with Pepper"},
+    {"time": "12:30", "event": "Lunch at Malibu Mansion"},
+    {"time": "14:00", "event": "Lab Work on Future Projects"},
+    {"time": "18:00", "event": "Evening Flight and Patrol"},
+    {"time": "21:00", "event": "Relaxation and Reflection"}
+  ],
+  "Friday": [
+    {"time": "09:00", "event": "Board Meeting at Stark Industries"},
+    {"time": "11:00", "event": "Prototype Testing in the Lab"},
+    {"time": "13:00", "event": "Lunch with Pepper Potts"},
+    {"time": "15:00", "event": "AI Development with J.A.R.V.I.S."},
+    {"time": "17:00", "event": "Evening Flight Test of the Mark 3 Suit"},
+    {"time": "20:00", "event": "Relaxation and Whiskey"}
+  ],
+  "Saturday": [
+    {"time": "08:00", "event": "Morning Workout"},
+    {"time": "10:00", "event": "Research on Clean Energy Projects"},
+    {"time": "12:30", "event": "Lunch with Rhodey"},
+    {"time": "14:00", "event": "Suit Maintenance and Upgrades"},
+    {"time": "16:00", "event": "Charity Event Appearance"},
+    {"time": "20:00", "event": "Late-Night Lab Work"}
+  ],
+  "Sunday": [
+    {"time": "10:00", "event": "Conference Call with Investors"},
+    {"time": "12:00", "event": "Testing New Weapon Systems"},
+    {"time": "13:30", "event": "Lunch Break"},
+    {"time": "15:00", "event": "Meeting with Avengers (Strategy Planning)"},
+    {"time": "18:00", "event": "Dinner with Pepper"},
+    {"time": "20:00", "event": "Evening Flight Patrol"}
+  ]
+}
